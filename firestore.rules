@@ -1,0 +1,32 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Login kora + email verified + @ac.bd (ba subdomain) othoba @gmail.com
+    function verifiedInstitutionalUser() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower().matches('.*@(([a-z0-9-]+[.])*ac[.]bd|gmail[.]com)');
+    }
+
+    // favorites: shudhu nijer document read/create/delete kora jabe
+    match /favorites/{favoriteId} {
+      allow read, delete: if verifiedInstitutionalUser()
+        && resource.data.userId == request.auth.uid;
+
+      allow create: if verifiedInstitutionalUser()
+        && request.resource.data.keys().hasOnly(['userId', 'watchId', 'createdAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.watchId is string
+        && favoriteId == request.auth.uid + '_' + request.resource.data.watchId;
+
+      allow update: if false;
+    }
+
+    // baki sob kichu bondho
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
