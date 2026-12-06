@@ -17,3 +17,59 @@
 @utility btn-primary {
   @apply w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-700 disabled:opacity-60;
 }
+
+/* ---- Login page animation: character form niye ashe ---- */
+.auth-stage {
+  overflow-x: clip;
+}
+
+.auth-animate .auth-pusher {
+  animation: pusher-in 2.4s 1.5s cubic-bezier(0.25, 0.8, 0.3, 1) both;
+}
+.auth-animate .auth-bubble-1 {
+  animation: bubble-1 1.5s ease both;
+}
+.auth-animate .auth-bubble-2 {
+  animation: bubble-2 3.2s 3.9s ease both;
+}
+.walker-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.auth-animate .walker-leg-a {
+  animation: step 0.4s 1.5s 6 ease-in-out;
+}
+.auth-animate .walker-leg-b {
+  animation: step 0.4s 1.5s 6 ease-in-out reverse;
+}
+
+@keyframes pusher-in {
+  from { transform: translateX(-110vw); }
+  to { transform: translateX(0); }
+}
+@keyframes step {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(22deg); }
+}
+@keyframes bubble-1 {
+  0% { opacity: 0; transform: translateY(8px); }
+  15%, 80% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+@keyframes bubble-2 {
+  0% { opacity: 0; transform: translateY(6px); }
+  12%, 85% { opacity: 1; transform: none; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-animate .auth-pusher,
+  .auth-animate .walker-leg-a,
+  .auth-animate .walker-leg-b {
+    animation: none;
+  }
+  .auth-bubble-1,
+  .auth-walker {
+    display: none;
+  }
+}
